@@ -4,7 +4,7 @@ from . import views
 
 urlpatterns = [
     #path('', views.index, name='index'),
-    path('', views.index, name='all_schools'),
-    path('<int:pk>', views.schoolDetail, name='single_school'),
-    path('create/', views.CreateSchool.as_view(), name='create_school'),
+    path('', views.index, name='all_ngos'),
+    path('<int:pk>', views.ngoDetail, name='single_ngo'),
+    path('create/', views.CreateNgo.as_view(), name='create_ngo'),
 ]

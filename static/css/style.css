@@ -1,0 +1,131 @@
+/* http://meyerweb.com/eric/tools/css/reset/ 
+   v2.0 | 20110126
+   License: none (public domain)
+*/
+
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed, 
+figure, figcaption, footer, header, hgroup, 
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 100%;
+  font: inherit;
+  vertical-align: baseline;
+}
+/* HTML5 display-role reset for older browsers */
+article, aside, details, figcaption, figure, 
+footer, header, hgroup, menu, nav, section {
+  display: block;
+}
+body {
+  line-height: 1;
+}
+ol, ul {
+  list-style: none;
+}
+blockquote, q {
+  quotes: none;
+}
+blockquote:before, blockquote:after,
+q:before, q:after {
+  content: '';
+  content: none;
+}
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+
+:root {
+  --primary-color: blue;
+  --secondary-color: #EF6637;
+}
+
+
+/* Site CSS */
+
+body, body p{
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1rem;
+  line-height: 1.5em;
+}
+body p{margin-bottom: 10px;}
+body a{color: inherit;}
+
+body img{max-width: 100%;}
+h1{font-size: 2rem; line-height: 1.4em; margin-bottom: 30px; font-weight: 600;}
+h2{font-size: 1.5rem; line-height: 1.4em; margin-bottom: 30px; font-weight: 600;}
+h3{font-size: 1.4rem; line-height: 1.4em; margin-bottom: 10px; font-weight: 600;}
+h4{font-size: 1.2rem; line-height: 1.2em; margin-bottom: 10px; font-weight: 600;}
+h5{font-size: 1rem; line-height: 1.2em;}
+
+form .custom-select {
+  /* for Firefox */
+  -moz-appearance: none;
+  /* for Chrome */
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg fill='black' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/><path d='M0 0h24v24H0z' fill='none'/></svg>");
+  background-repeat: no-repeat;
+  background-position-x: 98%;
+  background-position-y: 7px;
+  border: 1px solid #dfdfdf;
+  border-radius: 2px;
+  margin-right: 2rem;
+  padding: 1rem;
+  padding-right: 2rem;
+}
+
+
+.secondary-text{color: var(--secondary-color);}
+.mid-container{max-width: 1000px;}
+.fullwidth{margin-left: calc(-100vw / 2 + 1320px / 2); margin-right: calc(-100vw / 2 + 1320px / 2);}
+.text-center{text-align: center;}
+.text-right{text-align: right;}
+.hide{display: none;}
+img.alignright{float: right;}
+.loader{background-image: url('../images/loading.gif'); background-position: center;background-repeat: no-repeat; background-size: 50px; }
+.fl-right{float:right;}
+.flex-box, .align-center{display: flex; align-items: center!important;}
+
+
+body .btn{background: #000; color:#fff!important; padding:10px 30px; font-weight: 600; border-radius: 30px;}
+body .btn:hover{background-color: var(--primary-color);}
+body .btn.btn-secondary{background-color: var(--secondary-color);}
+body .btn.btn-secondary:hover{background-color: var(--secondary-color);}
+body .btn.btn-outline{border: 2px solid  var(--secondary-color); background: none; color:#000!important;}
+body strong{font-weight: 600;}
+
+
+header{display: flex; align-items: center;}
+header ul li{vertical-align: top; position: relative; padding-left: 20px; padding-right: 20px;}
+header ul li a{padding: 8px 0; text-decoration: none;}
+header ul li a:hover{border-bottom: 2px solid var(--primary-color);}
+header ul li ul{position: absolute; top: 100%; display: none; padding-top: 20px;}
+header ul li:hover ul{display: block;}
+
+
+#nav-toggl{border: 0; width:60px;height:45px;position:relative;-webkit-transform:rotate(0);-moz-transform:rotate(0);-o-transform:rotate(0);transform:rotate(0);-webkit-transition:.5s ease-in-out;-moz-transition:.5s ease-in-out;-o-transition:.5s ease-in-out;transition:.5s ease-in-out;cursor:pointer;transform:scale(.6)}
+#nav-toggl span{background:#000; display:block;position:absolute;height:9px;width:100%; border-radius:9px;opacity:1;left:0;-webkit-transform:rotate(0);-moz-transform:rotate(0);-o-transform:rotate(0);transform:rotate(0);-webkit-transition:.25s ease-in-out;-moz-transition:.25s ease-in-out;-o-transition:.25s ease-in-out;transition:.25s ease-in-out}#nav-toggl span:first-child{top:0}
+#nav-toggl span:nth-child(2),#nav-toggl span:nth-child(3){top:18px}
+#nav-toggl span:nth-child(4){top:36px}
+#nav-toggl:not(.collapsed) span:first-child,#nav-toggl:not(.collapsed) span:nth-child(4){top:18px;width:0%;left:50%}
+#nav-toggl:not(.collapsed) span:nth-child(2){-webkit-transform:rotate(45deg);-moz-transform:rotate(45deg);-o-transform:rotate(45deg);transform:rotate(45deg)}
+#nav-toggl:not(.collapsed) span:nth-child(3){-webkit-transform:rotate(-45deg);-moz-transform:rotate(-45deg);-o-transform:rotate(-45deg);transform:rotate(-45deg)}
+
+footer{padding: 40px 0;}
+
+@media screen and (max-width: 767px){
+
+}

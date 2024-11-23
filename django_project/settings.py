@@ -37,6 +37,8 @@ INSTALLED_APPS = [
     "accounts",
     "pages",
     "ngos",
+    "orgs",
+    "exams",
     "ckeditor",
 ]
 
@@ -98,7 +100,7 @@ DATABASES = {
         'USER': 'postgres',
         'PASSWORD': 'postgres',
         'HOST': 'localhost',
-        'PORT': 5434
+        'PORT': 5432
     
     }
 }

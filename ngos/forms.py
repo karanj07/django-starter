@@ -1,12 +1,12 @@
 from django import forms
 from django.forms import ModelForm
-from .models import School
+from .models import Ngo
 from django.urls import reverse_lazy
 # from crispy_forms.helper import FormHelper
 # from crispy_forms.layout import Submit
 
 
-class SchoolForm(forms.Form):
+class NgoForm(forms.Form):
 
 	# def __init__(self, *args, **kwargs):
 	# 	super().__init__(*args, **kwargs)
@@ -21,7 +21,7 @@ class SchoolForm(forms.Form):
 		(3, "Maths"),
 	)
 
-	title = forms.CharField(label="School Title", widget=forms.TextInput(attrs={"class":"title-field"}))
+	title = forms.CharField(label="Ngo Title", widget=forms.TextInput(attrs={"class":"title-field"}))
 	subject = forms.ChoiceField(
 		required=False,
 		choices=SUBJECT_CHOICES
@@ -29,8 +29,8 @@ class SchoolForm(forms.Form):
 	Year = forms.IntegerField()
 
 
-class SchoolModelForm(ModelForm):
+class NgoModelForm(ModelForm):
 	class Meta:
-		model = School
+		model = Ngo
 		#fields = '__all__'
 		fields = ('name', 'address', 'summary',)

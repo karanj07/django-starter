@@ -1,6 +1,6 @@
 from django.shortcuts import render
-from .forms import SchoolForm, SchoolModelForm
-from .models import School
+from .forms import NgoForm, NgoModelForm
+from .models import Ngo
 from django.views import View
 from django.contrib import messages #import messages
 
@@ -11,36 +11,33 @@ from django.conf import settings
 
 
 def index(request):
-    #dests = School.objects.all()
-    return render(request, "schools/all.html", {'schools':School.objects.all()})
+    #dests = Ngo.objects.all()
+    return render(request, "ngos/all.html", {'ngos':Ngo.objects.all()})
 
 
 def create(request):
-    context={'form':SchoolModelForm}
+    context={'form':NgoModelForm}
     if (request.method== 'POST'):
-        email = request.POST['email']
-        pwd = request.POST['password']
-        if(len(pwd)  < 5):
-            messages.info(request, "password is too short")
-        print(email)
-        return render(request, "schools/create.html", context)
+        if form.is_valid():
+            form.save()
+        return render(request, "ngos/create.html", context)
     else:
-        return render(request, "schools/create.html", context)
+        return render(request, "ngos/create.html", context)
 
-class CreateSchool(View):
+class CreateNgo(View):
     def get(self, request):
-        context={'form':SchoolModelForm}
-        return render(request, "schools/create.html", context)
+        context={'form':NgoModelForm}
+        return render(request, "ngos/create.html", context)
 
     def post(self, request):
-        context={'form':SchoolModelForm}
+        context={'form':NgoModelForm}
 
-        form = SchoolModelForm(request.POST)
+        form = NgoModelForm(request.POST)
         if form.is_valid():
             form.save()
 
-            mail_response = send_mail('New School Form',
-            'This is some test school message', 
+            mail_response = send_mail('New Ngo Form',
+            'This is some test ngo message', 
             settings.EMAIL_HOST_USER,
             ['karanj89@gmail.com'], 
             fail_silently=False)
@@ -52,12 +49,12 @@ class CreateSchool(View):
             messages.error(request, 'Invalid form submission.')
             messages.error(request, form.errors)
 
-        return render(request, "schools/create.html", context)
+        return render(request, "ngos/create.html", context)
 
 
 
-def schoolDetail(request, pk):
-    obj = School.objects.get(pk=pk)
+def ngoDetail(request, pk):
+    obj = Ngo.objects.get(pk=pk)
 
-    return render(request, "schools/single.html", {'school':obj})
+    return render(request, "ngos/single.html", {'ngo':obj})
 

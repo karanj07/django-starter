@@ -3,13 +3,13 @@
 {% block content %}
 
 
-        <div class="all-schools">
+        <div class="all-ngos">
             <div class="row">
-            {% for school in schools %}
+            {% for ngo in ngos %}
                 <div class="col-12">
                     <div class="list-entry">
-                        <h4><a href="{% url 'single_school' school.id %}">{{school.name}}</a></h4>
-                        <p>{{school.address}}</p>
+                        <h4><a href="{% url 'single_ngo' ngo.id %}">{{ngo.name}}</a></h4>
+                        <p>{{ngo.address}}</p>
                     </div>
                     <hr>
                 </div>
