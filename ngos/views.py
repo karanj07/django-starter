@@ -35,7 +35,7 @@ class CreateNgo(View):
         form = NgoModelForm(request.POST)
         if form.is_valid():
             form.save()
-
+            '''
             mail_response = send_mail('New Ngo Form',
             'This is some test ngo message', 
             settings.EMAIL_HOST_USER,
@@ -43,6 +43,7 @@ class CreateNgo(View):
             fail_silently=False)
             if mail_response == 1:
                 messages.success(request, 'Mail sent successfully.')
+            '''
 
             messages.success(request, 'Request added successfully.')
         else:

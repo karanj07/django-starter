@@ -33,4 +33,4 @@ class NgoModelForm(ModelForm):
 	class Meta:
 		model = Ngo
 		#fields = '__all__'
-		fields = ('name', 'address', 'summary',)
+		fields = ('name', 'address', 'description', 'summary',)
