@@ -1,37 +1,12 @@
 from django.db import models
+from django.utils.html import format_html
 from accounts.models import CustomUser  # Import CustomUser model from the accounts app
-
-class Class(models.Model):
-    standard = models.CharField(max_length=20)
-
-    def __str__(self):
-        return self.standard
-
-
-class Subject(models.Model):
-    name = models.CharField(max_length=100)
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
-
-    def __str__(self):
-        return self.name
-
-
-class Topic(models.Model):
-    name = models.CharField(max_length=100)
-    subject = models.ForeignKey(Subject, on_delete=models.CASCADE, related_name="topics")
-    class_associated = models.ForeignKey(Class, on_delete=models.CASCADE, related_name="topics")
-    description = models.TextField(null=True, blank=True)
-    difficulty_level = models.SmallIntegerField(null=True, blank=True)
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
-
-    def __str__(self):
-        return f"{self.name} ({self.subject.name} - {self.class_associated.standard})"
+from syllabus.models import Topic 
+from ckeditor.fields import RichTextField
 
 
 class Question(models.Model):
-    content = models.TextField(null=True, blank=True)
+    content = RichTextField(null=True, blank=True)  # Supports math symbols
     topic = models.ForeignKey(Topic, on_delete=models.CASCADE, related_name="questions")
     difficulty_level = models.SmallIntegerField(null=True, blank=True)
     created_by = models.ForeignKey(CustomUser, on_delete=models.CASCADE, related_name="questions")
@@ -41,12 +16,12 @@ class Question(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     def __str__(self):
-        return self.content[:50]  # Return the first 50 characters of the question content
+        return format_html(f"{self.content[:100]}...")  # Return the first 50 characters of the question content
 
 
-class QuestionOption(models.Model):
+class Option(models.Model):
     question = models.ForeignKey(Question, on_delete=models.CASCADE, related_name="options")
-    option_text = models.TextField(null=True, blank=True)
+    option_text = RichTextField(null=True, blank=True)  # Supports math symbols
     is_correct = models.BooleanField()
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)

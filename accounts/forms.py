@@ -15,21 +15,31 @@ class CustomUserChangeForm(UserChangeForm):
         model = CustomUser
         fields = ('email', 'username',)
 
-
 class AppCustomSignupForm(SignupForm):
-    
     first_name = forms.CharField(max_length=25, label='First Name')
     last_name = forms.CharField(max_length=25, label='Last Name')
+    user_type = forms.ChoiceField(
+        choices=[('student', 'Student'), ('donor', 'Donor')],
+        widget=forms.RadioSelect,
+        label='User Type'
+    )
 
-    field_order = ["first_name", "last_name", "email", "password1", "password2"]
+    field_order = ["first_name", "last_name", "user_type", "email", "password1", "password2"]
 
     def save(self, request):
+        # Call the parent class's save method.
+        user = super(AppCustomSignupForm, self).save(request)
 
-        # Ensure you call the parent class's save.
-        # .save() returns a User object.
-        user = super(MyCustomSignupForm, self).save(request)
+        # Set user type based on the selected option.
+        user_type = self.cleaned_data.get('user_type')
+        if user_type == 'student':
+            user.is_student = True
+            user.is_donor = False
+        elif user_type == 'donor':
+            user.is_student = False
+            user.is_donor = True
 
-        # Add your own processing here.
+        # Save the user instance with the updated fields.
+        user.save()
 
-        # You must return the original result.
         return user

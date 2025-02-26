@@ -32,6 +32,8 @@ INSTALLED_APPS = [
     "allauth.account",
     "crispy_forms",
     "debug_toolbar",
+    'ckeditor',
+    #'ckeditor_uploader',  # Optional for uploading images
     
     # Local
     "accounts",
@@ -39,12 +41,10 @@ INSTALLED_APPS = [
     "ngos",
     "addresses",
     "schools",
+    "syllabus",
     "group_tests",
     "questions",
-    "exam_venues",
-    "orgs",
-    "exams",
-    "ckeditor",
+    "exam_centers",
 ]
 
 # MIDDLEWARE
@@ -249,4 +249,26 @@ ACCOUNT_UNIQUE_EMAIL = True
 ACCOUNT_FORMS = {
     'login': 'allauth.account.forms.LoginForm',
     'signup': 'accounts.forms.AppCustomSignupForm',
+}
+
+
+
+CKEDITOR_CONFIGS = {
+    'default': {
+        'toolbar_YourCustomToolbarConfig': [
+            {'name': 'document', 'items': ['Source', '-', 'Mathjax', 'Image', 'Table', 'HorizontalRule', '-','Format', 'FontSize', 'TextColor', 'BGColor', 'Maximize' ]},
+            '/',
+            {'name': 'basicstyles',
+             'items': ['Bold', 'Italic', 'Underline', 'Strike', 'Subscript', 'Superscript', '-', 'RemoveFormat']},
+            {'name': 'paragraph',
+             'items': ['NumberedList', 'BulletedList', '-', 'Blockquote', '-',
+                       'JustifyLeft', 'JustifyCenter', 'JustifyRight', 'JustifyBlock',]},
+            {'name': 'links', 'items': ['Link', 'Unlink']},
+        ],
+        'toolbar': 'YourCustomToolbarConfig',  # put selected toolbar config here
+        'height': 300,
+        'width': '100%',
+        'extraPlugins': 'mathjax',  # Enable MathJax support
+        'mathJaxLib': 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-AMS-MML_HTMLorMML',
+    }
 }

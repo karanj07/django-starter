@@ -1,8 +1,9 @@
 from django.db import models
+# Create your models here.
 
 class Country(models.Model):
-    name = models.CharField(max_length=100, unique=True)
     code = models.CharField(max_length=10, unique=True, null=True, blank=True)  # Optional ISO country code
+    name = models.CharField(max_length=100, unique=True)
 
     def __str__(self):
         return self.name
@@ -29,6 +30,5 @@ class Address(models.Model):
 
     def __str__(self):
         return f"{self.street_address}, {self.city}, {self.state.name if self.state else ''}, {self.country.name if self.country else ''}"
-from django.db import models
 
-# Create your models here.
+

@@ -12,7 +12,6 @@ class Migration(migrations.Migration):
     dependencies = [
         migrations.swappable_dependency(settings.AUTH_USER_MODEL),
         ('ngos', '0005_ngo_category_alter_ngo_name_ngocause'),
-        ('exam_venues', '0001_initial'),
         ('questions', '0001_initial'),
     ]
 

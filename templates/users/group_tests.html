@@ -1,0 +1,23 @@
+{% extends '_base.html' %}
+
+{% block content %}
+
+
+        <h1>Your Group Tests</h1>
+        <div class="all-ngos">
+            {% if group_tests %}
+            <div class="row">
+                {% for test in group_tests %}
+                    <div class="col-12">
+                        <div class="list-entry">
+                            <h4><a href="{% url 'single_ngo' ngo.id %}">{{ test.exam_datetime }}</a></h4>
+                        </div>
+                        <hr>
+                    </div>
+                {% endfor %}
+            </div>
+            {% else %}
+                <p>You have not created any group tests yet.</p>
+            {% endif %}
+        </div>
+{% endblock content %}
