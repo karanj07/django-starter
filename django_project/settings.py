@@ -32,14 +32,14 @@ INSTALLED_APPS = [
     "allauth.account",
     "crispy_forms",
     "debug_toolbar",
-    'ckeditor',
+    "ckeditor",
     #'ckeditor_uploader',  # Optional for uploading images
     
     # Local
     "accounts",
     "pages",
     "ngos",
-    "addresses",
+    "addresses",    
     "schools",
     "syllabus",
     "group_tests",
