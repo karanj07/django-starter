@@ -1,6 +1,9 @@
 from django.contrib import admin, messages
 from django.utils.html import format_html
 from django import forms
+import csv
+from django.http import HttpResponseRedirect
+from django.urls import path
 from django.shortcuts import render
 from django.contrib.auth import get_user_model
 from ckeditor.widgets import CKEditorWidget
@@ -78,6 +81,19 @@ class QuestionAdmin(admin.ModelAdmin):
     autocomplete_fields = ['topic']  # Enable autocomplete search for topic
     inlines = [OptionInline]  # Enable inline options editing
 
+
+    # Inject custom button next to "Add Question"
+    def changelist_view(self, request, extra_context=None):
+        if extra_context is None:
+            extra_context = {}
+
+        extra_context["csv_import_button"] = format_html(
+            '<div class="bulk-import-button" style="margin-bottom:20px">'
+            '<a class="button" href="import/" style="background: #e3ad44; color: white; padding: 8px 12px; text-decoration: none; border-radius: 4px;">'
+            '📂 Bulk Import</a></div>'
+        )
+        return super().changelist_view(request, extra_context=extra_context)
+
     def get_form(self, request, obj=None, **kwargs):
         """Attach the logged-in user to the form instance"""
         form = super().get_form(request, obj, **kwargs)
@@ -94,3 +110,72 @@ class QuestionAdmin(admin.ModelAdmin):
         return format_html(f"{obj.content[:50]}...")  # Show a short preview of content
 
     short_content.short_description = "Question"
+
+
+    # Custom Admin Action for Bulk Import
+    def get_urls(self):
+        urls = super().get_urls()
+        custom_urls = [
+            path('import/', self.import_questions_view, name='import_questions'),
+        ]
+        return custom_urls + urls
+
+    def import_questions_view(self, request):
+        """Custom admin page to import questions from CSV"""
+        if request.method == "POST" and request.FILES.get("csv_file"):
+            csv_file = request.FILES["csv_file"]
+            decoded_file = csv_file.read().decode('utf-8').splitlines()
+            reader = csv.DictReader(decoded_file)
+
+            success_count = 0
+            failed_rows = []
+            
+            for row in reader:
+                topic_name = row.get("topic").strip()
+                try:
+                    topic = Topic.objects.get(name=topic_name)
+                except Topic.DoesNotExist:
+                    failed_rows.append(row)
+                    continue
+
+                question = Question.objects.create(
+                    content=row.get("content", "").strip(),
+                    topic=topic,
+                    difficulty_level=int(row.get("difficulty_level", 0)) if row.get("difficulty_level") else None,
+                    created_by=request.user,  # Automatically assign the logged-in user
+                    is_validated=row.get("is_validated", "False").strip().lower() == "true",
+                    is_proofread=row.get("is_proofread", "False").strip().lower() == "true",
+                )
+
+                # Add options
+                options = [
+                    row.get("option_1", "").strip(),
+                    row.get("option_2", "").strip(),
+                    row.get("option_3", "").strip(),
+                    row.get("option_4", "").strip(),
+                ]
+                correct_answer = row.get("correct_answer", "").strip()
+
+                for option_text in options:
+                    if option_text:
+                        Option.objects.create(
+                            question=question,
+                            option_text=option_text,
+                            is_correct=option_text == correct_answer,
+                        )
+
+                success_count += 1
+
+            if success_count:
+                self.message_user(request, f"Successfully imported {success_count} questions.", messages.SUCCESS)
+            if failed_rows:
+                self.message_user(request, f"Some questions could not be imported due to missing topics.", messages.WARNING)
+
+            return HttpResponseRedirect("../")
+
+        context = {
+            'title': "Import Questions from CSV",
+            'opts': self.model._meta,
+        }
+        return render(request, "admin/import_questions.html", context)
+
