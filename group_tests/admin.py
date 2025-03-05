@@ -3,7 +3,7 @@ from django import forms
 from django.utils.html import format_html
 from django.contrib.auth import get_user_model
 from django.forms import ModelForm
-from .models import GroupTest, GroupTestQuestion, GroupTestStudent
+from .models import GroupTest, GroupTestQuestion, GroupTestStudent, GroupTestTopic
 from questions.models import Question
 from accounts.models import CustomUser
 from syllabus.models import Topic, SchoolClass, Subject
@@ -27,6 +27,13 @@ class GroupTestAdminForm(forms.ModelForm):
 
         self.fields['created_by'].queryset = staff_users
         self.fields['created_by'].widget.choices = self.get_user_choices(staff_users)
+        '''
+        # Filter topics based on selected class and subject
+        if 'school_class' in self.data and 'subject' in self.data:
+            school_class_id = self.data.get("school_class")
+            subject_id = self.data.get("subject")
+            self.fields["topic"].queryset = Topic.objects.filter(school_class_id=school_class_id, subject_id=subject_id)
+        '''
 
     def get_user_choices(self, users):
         """Group users into Admin and Staff categories in the dropdown"""
@@ -61,6 +68,23 @@ class GroupTestStudentInline(admin.TabularInline):
     autocomplete_fields = ['student']
 
 
+# Inline for managing test topics
+class GroupTestTopicInline(admin.TabularInline):
+    model = GroupTestTopic
+    extra = 0
+    fields = ('topic',)
+    autocomplete_fields = ['topic']
+
+    def formfield_for_foreignkey(self, db_field, request, **kwargs):
+        """Dynamically filter topics based on selected class and subject"""
+        if db_field.name == "topic":
+            obj_id = request.resolver_match.kwargs.get("object_id")
+            if obj_id:
+                group_test = GroupTest.objects.get(pk=obj_id)
+                kwargs["queryset"] = Topic.objects.filter(school_class=group_test.school_class, subject=group_test.subject)
+        return super().formfield_for_foreignkey(db_field, request, **kwargs)
+
+
 @admin.register(GroupTest)
 class GroupTestAdmin(admin.ModelAdmin):
     form = GroupTestAdminForm
@@ -68,20 +92,18 @@ class GroupTestAdmin(admin.ModelAdmin):
     list_filter = ('subject', 'school_class', 'exam_datetime')
     search_fields = ('subject__name', 'school_class__name', 'created_by__username')
     autocomplete_fields = ['school_class', 'subject']
-    inlines = [GroupTestQuestionInline, GroupTestStudentInline]
+    inlines = [GroupTestTopicInline, GroupTestQuestionInline, GroupTestStudentInline]
 
     def get_fields(self, request, obj=None):
-        
-        fields = ['exam_datetime', 'duration_minutes', 
-                  'total_score', 'total_questions',  'is_online', 'exam_center', 'difficulty_level', 
-                  'school_class', 'subject', 'topics', 'created_by']
-
+        fields = [
+            'exam_datetime', 'duration_minutes', 'total_score', 
+            'total_questions', 'is_online', 'exam_center', 
+            'difficulty_level', 'school_class', 'subject', 'created_by'
+        ]
         return fields
 
     def get_changeform_initial_data(self, request):
-        """
-        Set default values for duration, total questions, and total score.
-        """
+        """Set default values for duration, total questions, and total score"""
         return {
             'duration_minutes': 60,
             'total_questions': 20,
@@ -94,11 +116,8 @@ class GroupTestAdmin(admin.ModelAdmin):
 
     created_by_name.short_description = "Created By"
 
-
     def save_model(self, request, obj, form, change):
-        """
-        Set `created_by` automatically when creating a new test.
-        """
-        if not obj.pk:  # Assign created_by only when creating a new test
+        """Set `created_by` automatically when creating a new test"""
+        if not obj.pk:  
             obj.created_by = request.user
         super().save_model(request, obj, form, change)

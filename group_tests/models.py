@@ -3,7 +3,7 @@ from accounts.models import CustomUser
 from exam_centers.models import ExamCenter
 from syllabus.models import SchoolClass, Subject, Topic
 from questions.models import Question
-from django.contrib.postgres.fields import ArrayField  # For storing multiple topic IDs
+
 
 class GroupTest(models.Model):
     created_by = models.ForeignKey(CustomUser, on_delete=models.CASCADE, null=True, blank=True, related_name="group_tests_created")
@@ -13,15 +13,25 @@ class GroupTest(models.Model):
     difficulty_level = models.SmallIntegerField(null=True, blank=True)
     school_class = models.ForeignKey(SchoolClass, on_delete=models.CASCADE, null=True, blank=True, related_name="group_tests")
     subject = models.ForeignKey(Subject, on_delete=models.CASCADE, related_name="group_tests")
-    topics = ArrayField(models.IntegerField(), blank=True, null=True)  # Storing topic IDs
-    duration_minutes = models.IntegerField()
-    total_score = models.IntegerField(null=True, blank=True)
-    total_questions = models.IntegerField(null=True, blank=True)
+    duration_minutes = models.IntegerField(default=60)
+    total_score = models.IntegerField(default=100)
+    total_questions = models.IntegerField(default=20)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
     def __str__(self):
         return f"Group Test ({self.subject.name}) - {self.exam_datetime}"
+
+
+class GroupTestTopic(models.Model):
+    group_test = models.ForeignKey(GroupTest, on_delete=models.CASCADE, related_name="test_topics")
+    topic = models.ForeignKey(Topic, on_delete=models.CASCADE, related_name="group_tests")
+
+    class Meta:
+        unique_together = ('group_test', 'topic')  # Prevent duplicate entries
+
+    def __str__(self):
+        return f"Test-{self.group_test.id} | Topic-{self.topic.name}"
 
 
 class GroupTestQuestion(models.Model):
