@@ -1,0 +1,49 @@
+{% extends "_base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <div class="card shadow p-4">
+        <h2 class="text-center text-primary">Group Test Results - {{ group_test.subject.name }}</h2>
+        <p class="text-muted"><strong>Class:</strong> {{ group_test.school_class.name }}</p>
+
+        <div class="table-responsive mt-3">
+            <table class="table table-bordered text-center">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Student Name</th>
+                        {% for question in questions %}
+                            <th>Q{{ forloop.counter }}</th>
+                        {% endfor %}
+                        <th>Total Time (s)</th>
+                        <th>Questions Attempted</th>
+                        <th>Correct Answers</th>
+                        <th>Final Score</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in student_data %}
+                    <tr>
+                        <td class="fw-bold">{{ student.name }}</td>
+                        {% for attempt in student.attempts %}
+                            <td>{{ attempt|safe }}</td>
+                        {% endfor %}
+                        <td>{{ student.total_time }}</td>
+                        <td>{{ student.total_attempted }}</td>
+                        <td>{{ student.total_correct }}</td>
+                        <td class="fw-bold text-primary">{{ student.final_score }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="{{ questions|length|add:5 }}" class="text-center text-muted">No students have taken the test yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="text-center mt-4">
+            <a href="{% url 'dashboard' %}" class="btn btn-secondary">Back to Dashboard</a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

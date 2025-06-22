@@ -1,0 +1,57 @@
+{% extends "_base.html" %}
+{% block content %}
+
+  <div class="container mt-4">
+    <div class="card shadow p-4">
+      <h2 class="text-center text-primary">Group Test - {{ group_test.subject.name }}</h2>
+      <p class="text-muted"><strong>Class:</strong> {{ group_test.school_class.name }}</p>
+
+      <div id="exam-status">
+        <h4 id="status-message" class="text-center text-warning">Checking test availability...</h4>
+        <div id="timer-container" class="text-center mt-3 d-none">
+          <p><strong>Time Left:</strong> <span id="timer" class="badge bg-danger fs-5">00:00:00</span></p>
+          <p class="ques-attempt" data-total="{{ total_ques }}"><strong>Questions Attempted:</strong> <span id="attempted-count" class="fw-bold text-success">0</span>/{{ total_ques }}</p>
+        </div>
+      </div>
+
+      <div id="question-section" class="mt-4 d-none">
+        <div class="question-slider">
+          {% for question in test_questions %}
+            <div class="question-slide card p-3" data-ques="{{ question.id }}">
+              <h4 class="text-dark">Q{{ forloop.counter }}. {{ question.content|safe }}</h4>
+              <ul class="list-group mt-3">
+                {% for option in question.options %}
+                  <li class="list-group-item">
+                    <input type="radio" name="answer_{{ question.id }}" value="{{ option.id }}" class="answer-option me-2">
+                    {{ option.option_text|safe }}
+                  </li>
+                {% endfor %}
+              </ul>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+
+      <div id="test-completed" class="text-center text-success mt-4 d-none">
+        <h3>Your test has been submitted. Please wait for results.</h3>
+        <a href="{% url 'dashboard' %}" class="btn btn-success mt-3">Back to Dashboard</a>
+      </div>
+
+      <div class="d-flex justify-content-between mt-4">
+        <button class="btn hide btn-outline-primary prev-question">Back</button>
+        <button class="btn btn-primary next-question">Next</button>
+        <a onclick="confirm('Are you sure?')" href="?submit={{group_test.id}}" class="hide btn btn-warning submit-test">Submit</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Include Slick.js & jQuery -->
+
+
+  <script>
+ 
+  </script>
+
+
+{% endblock %}

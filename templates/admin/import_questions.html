@@ -1,7 +1,15 @@
 {% extends "admin/base_site.html" %}
+{% load static %}
 {% block content %}
   <div class="module">
     <h2>Import Questions from CSV</h2>
+    
+    <!-- Link to Download Sample CSV -->
+    <p>
+      <strong>Download Sample CSV:</strong> 
+      <a href="{% static 'admin/docs/sample_ques.csv' %}" target="_blank">sample_ques.csv</a>
+    </p>
+
     <form method="POST" enctype="multipart/form-data">
       {% csrf_token %}
       <input type="file" name="csv_file" accept=".csv" required>

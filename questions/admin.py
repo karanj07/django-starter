@@ -131,9 +131,11 @@ class QuestionAdmin(admin.ModelAdmin):
             failed_rows = []
             
             for row in reader:
-                topic_name = row.get("topic").strip()
+
+                topic_name = row.get("topic_name").strip()
+                topic_id = row.get("topic_id").strip()
                 try:
-                    topic = Topic.objects.get(name=topic_name)
+                    topic = Topic.objects.get(id=topic_id)
                 except Topic.DoesNotExist:
                     failed_rows.append(row)
                     continue

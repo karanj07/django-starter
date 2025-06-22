@@ -7,11 +7,16 @@ from django.conf.urls.static import static
 # Import views
 from accounts.views import dashboard, user_group_tests
 from group_tests.views import (
+    public_group_tests,
+
     group_test_create,
-    group_test_detail,
     group_test_update,
     group_test_delete,
-    upcoming_group_tests,
+    group_test_detail,
+
+    group_test_exam,
+    save_student_answer,
+    group_test_result,
 )
 
 urlpatterns = [
@@ -29,7 +34,12 @@ urlpatterns = [
     path('grouptests/<int:id>/', group_test_detail, name='group_test_detail'),
     path('grouptests/<int:id>/update/', group_test_update, name='group_test_update'),
     path('grouptests/<int:id>/delete/', group_test_delete, name='group_test_delete'),
-    path('grouptests/upcoming/', upcoming_group_tests, name='upcoming_group_tests'),
+    path('grouptests/public/', public_group_tests, name='public_group_tests'),
+
+
+    path('grouptests/<int:id>/exam', group_test_exam, name='group_test_exam'),
+    path('save-answer/', save_student_answer, name='save_student_answer'),
+    path('grouptests/<int:id>/result', group_test_result, name='group_test_result'),
 
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 

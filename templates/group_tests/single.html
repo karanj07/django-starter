@@ -1,9 +1,41 @@
 {% extends '_base.html' %}
 
 {% block content %}
-        <div class="single-group-test">
-            <h2></h2>
-            <h1>Group Test Details</h1>
-            <p><strong>Created By:</strong> {{ group_test.created_by }}</p>
-        </div>
+<div class="card shadow p-4">
+    <h1 class="mb-4 text-center">Group Test Details</h1>
+
+    <ul class="list-group list-group-flush">
+        <li class="list-group-item"><strong>Class:</strong> {{ group_test.school_class.name }}</li>
+        <li class="list-group-item"><strong>Subject:</strong> {{ group_test.subject.name }}</li>
+        <li class="list-group-item">
+            <strong>Exam Date & Time:</strong> {{ group_test.exam_datetime }}
+        </li>
+        <li class="list-group-item">
+            <strong>Status:</strong> 
+            {% if group_test.exam_datetime > now %}
+                <span class="badge badge-success">Scheduled</span>
+            {% else %}
+                <span class="badge badge-danger">Expired</span>
+            {% endif %}
+        </li>
+        <li class="list-group-item"><strong>Created By:</strong> {{ group_test.created_by }}</li>
+        <li class="list-group-item">
+            <strong>Exam Center:</strong> 
+            {{ group_test.exam_center.name|default:"N/A" }}
+        </li>
+        <li class="list-group-item">
+            <strong>Total Score:</strong> {{ group_test.total_score }} 
+            | <strong>Total Questions:</strong> {{ group_test.total_questions }}
+        </li>
+    </ul>
+
+    <div class="text-center mt-4">
+        <a href="{% url 'group_test_exam' group_test.id %}" class="btn btn-primary btn-lg">
+            Start Exam
+        </a>
+        <a href="{% url 'group_test_result' group_test.id %}" class="btn btn-primary btn-lg">
+            View Results
+        </a>
+    </div>
+</div>
 {% endblock content %}

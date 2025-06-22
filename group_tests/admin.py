@@ -15,10 +15,6 @@ class GroupTestAdminForm(forms.ModelForm):
     class Meta:
         model = GroupTest
         fields = '__all__'
-        widgets = {
-            'school_class': forms.Select(attrs={'class': 'filter-school-class'}),
-            'subject': forms.Select(attrs={'class': 'filter-subject'}),
-        }
 
     def __init__(self, *args, **kwargs):
         """Limit created_by choices to staff and admins with subgroup labels"""
@@ -27,13 +23,7 @@ class GroupTestAdminForm(forms.ModelForm):
 
         self.fields['created_by'].queryset = staff_users
         self.fields['created_by'].widget.choices = self.get_user_choices(staff_users)
-        '''
-        # Filter topics based on selected class and subject
-        if 'school_class' in self.data and 'subject' in self.data:
-            school_class_id = self.data.get("school_class")
-            subject_id = self.data.get("subject")
-            self.fields["topic"].queryset = Topic.objects.filter(school_class_id=school_class_id, subject_id=subject_id)
-        '''
+        
 
     def get_user_choices(self, users):
         """Group users into Admin and Staff categories in the dropdown"""
@@ -54,7 +44,23 @@ class GroupTestQuestionInline(admin.TabularInline):
     model = GroupTestQuestion
     extra = 0
     fields = ('question', 'score')
-    autocomplete_fields = ['question']
+    # autocomplete_fields = ['question']
+
+
+    def formfield_for_foreignkey(self, db_field, request, **kwargs):
+        """Filter topics based on selected class and subject in GroupTest"""
+        if db_field.name == "question":
+            obj_id = request.resolver_match.kwargs.get("object_id")
+            if obj_id:
+                try:
+                    group_test = GroupTest.objects.get(pk=obj_id)
+                    # Get all topics associated with the test
+                    topics = GroupTestTopic.objects.filter(group_test=group_test).values_list('topic', flat=True)
+                    queryset = Question.objects.filter(topic__in=topics)
+                    kwargs["queryset"] = queryset if queryset.exists() else Question.objects.all()
+                except GroupTest.DoesNotExist:
+                    kwargs["queryset"] = Question.objects.none()  # Empty queryset if GroupTest is not found
+        return super().formfield_for_foreignkey(db_field, request, **kwargs)
 
     def get_extra(self, request, obj=None, **kwargs):
         return 2 if obj is None else 0  # Show extra fields when creating new
@@ -72,23 +78,30 @@ class GroupTestStudentInline(admin.TabularInline):
 class GroupTestTopicInline(admin.TabularInline):
     model = GroupTestTopic
     extra = 0
-    fields = ('topic',)
-    autocomplete_fields = ['topic']
+    fields = ('topic', )
+    # autocomplete_fields = ['topic'] # does not work with formfield_for_foreignkey
 
     def formfield_for_foreignkey(self, db_field, request, **kwargs):
-        """Dynamically filter topics based on selected class and subject"""
+        """Filter topics based on selected class and subject in GroupTest"""
         if db_field.name == "topic":
             obj_id = request.resolver_match.kwargs.get("object_id")
             if obj_id:
-                group_test = GroupTest.objects.get(pk=obj_id)
-                kwargs["queryset"] = Topic.objects.filter(school_class=group_test.school_class, subject=group_test.subject)
+                try:
+                    group_test = GroupTest.objects.get(pk=obj_id)
+                    queryset = Topic.objects.filter(
+                        school_class=group_test.school_class, 
+                        subject=group_test.subject
+                    )
+                    kwargs["queryset"] = queryset if queryset.exists() else Topic.objects.all()  # Default to all topics if empty
+                except GroupTest.DoesNotExist:
+                    kwargs["queryset"] = Topic.objects.none()  # Empty queryset if GroupTest is not found
         return super().formfield_for_foreignkey(db_field, request, **kwargs)
 
 
 @admin.register(GroupTest)
 class GroupTestAdmin(admin.ModelAdmin):
     form = GroupTestAdminForm
-    list_display = ('exam_datetime', 'school_class', 'subject', 'total_questions', 'total_score', 'created_by_name')
+    list_display = ('id','exam_datetime', 'school_class', 'subject', 'total_questions', 'total_score', 'created_by_name')
     list_filter = ('subject', 'school_class', 'exam_datetime')
     search_fields = ('subject__name', 'school_class__name', 'created_by__username')
     autocomplete_fields = ['school_class', 'subject']

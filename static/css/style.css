@@ -87,7 +87,7 @@ form .custom-select {
   padding-right: 2rem;
 }
 
-
+.hide{display: none; visibility: hidden;}
 .secondary-text{color: var(--secondary-color);}
 .mid-container{max-width: 1000px;}
 .fullwidth{margin-left: calc(-100vw / 2 + 1320px / 2); margin-right: calc(-100vw / 2 + 1320px / 2);}

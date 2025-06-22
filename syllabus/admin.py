@@ -58,7 +58,7 @@ class ClassSubjectAdmin(admin.ModelAdmin):
 
 @admin.register(Topic)
 class TopicAdmin(admin.ModelAdmin):
-    list_display = ('name', 'slug', 'school_class', 'subject', 'difficulty_level', 'created_at')
+    list_display = ('id', 'name', 'slug', 'school_class', 'subject', 'difficulty_level', 'created_at')
     search_fields = ('name', 'school_class__name', 'subject__name')
     list_filter = ('school_class', 'subject', 'difficulty_level')
 

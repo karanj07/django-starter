@@ -3,21 +3,39 @@
 {% block content %}
 
 
-        <h1>Your Group Tests</h1>
-        <div class="all-ngos">
-            {% if group_tests %}
+        <h2>Upcoming Group Tests</h2>
+        <div class="list-block">
+            {% if future_group_tests %}
             <div class="row">
-                {% for test in group_tests %}
+                {% for test in future_group_tests %}
                     <div class="col-12">
                         <div class="list-entry">
-                            <h4><a href="{% url 'single_ngo' ngo.id %}">{{ test.exam_datetime }}</a></h4>
+                            <h4><a href="{% url 'group_test_detail' test.id %}">{{ test.exam_datetime }}</a></h4>
                         </div>
                         <hr>
                     </div>
                 {% endfor %}
             </div>
             {% else %}
-                <p>You have not created any group tests yet.</p>
+                <p>You do not have any upcoming group tests.</p>
+            {% endif %}
+        </div>
+
+        <h2>Past Group Tests</h2>
+        <div class="list-block">
+            {% if past_group_tests %}
+            <div class="row">
+                {% for test in past_group_tests %}
+                    <div class="col-12">
+                        <div class="list-entry">
+                            <h4><a href="{% url 'group_test_detail' test.id %}">{{ test.exam_datetime }}</a></h4>
+                        </div>
+                        <hr>
+                    </div>
+                {% endfor %}
+            </div>
+            {% else %}
+                <p>You do not have any past group tests.</p>
             {% endif %}
         </div>
 {% endblock content %}

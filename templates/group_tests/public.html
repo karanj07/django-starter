@@ -1,0 +1,77 @@
+{% extends '_base.html' %}
+
+{% block content %}
+
+    <h2>Upcoming Group Tests</h2>
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered">
+            <thead class="thead-dark">
+                <tr>
+                    <th>Serial No</th>
+                    <th>Name</th>
+                    <th>Date Time</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if upcoming_group_tests %}
+                    {% for test in upcoming_group_tests %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td><a href="{% url 'group_test_detail' test.id %}">{{ test.school_class.name}} - {{test.subject.name }}</a></td>
+                        <td>{{ test.exam_datetime }}</td>
+                        <td>Scheduled</td>
+                        <td>
+                            <a href="{% url 'group_test_detail' test.id %}" class="btn btn-primary btn-sm">
+                                View Details
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center">You do not have any upcoming group tests.</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+
+    <h2>Past Group Tests</h2>
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered">
+            <thead class="thead-dark">
+                <tr>
+                    <th>Serial No</th>
+                    <th>Name</th>
+                    <th>Date Time</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if past_group_tests %}
+                    {% for test in past_group_tests %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td><a href="{% url 'group_test_detail' test.id %}">{{ test.school_class.name}} - {{test.subject.name }}</a></td>
+                        <td>{{ test.exam_datetime }}</td>
+                        <td>Expired</td>
+                        <td>
+                            <a href="#" class="btn btn-success btn-sm">
+                                View Report
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center">You do not have any past group tests.</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+
+{% endblock content %}
