@@ -58,8 +58,8 @@
      
       jQuery(".question-slider").slick({
         infinite: false,
-        //prevArrow: jQuery(".prev-question"),
-       // nextArrow: jQuery(".next-question"),
+        prevArrow: jQuery(".prev-question"),
+        nextArrow: jQuery(".next-question"),
       });
 
       jQuery(".next-question").on("click", function (e) {

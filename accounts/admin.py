@@ -9,6 +9,6 @@ class CustomUserAdmin(UserAdmin):
     add_form = CustomUserCreationForm
     form = CustomUserChangeForm
     model = CustomUser
-    list_display = ['email', 'username', 'first_name']
+    list_display = ['email', 'first_name', 'last_name', 'is_staff', 'is_student', 'date_joined']
 
 admin.site.register(CustomUser, CustomUserAdmin)
