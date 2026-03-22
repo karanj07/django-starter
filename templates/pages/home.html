@@ -1,55 +1,300 @@
-{% extends '_base.html' %}
+{% extends "_base.html" %}
 {% load static %}
 
-{% block title %}Home page{% endblock title %}
+{% block title %}VidyaKutumb - Empowering Change, One Act of Kindness at a Time{% endblock %}
 
-{% block content %}
+{% block body_class %}home{% endblock %}
 
-    <div class="hero">
-        <div class="container">
-            <div class="content">
-                <h1>Hello, world!</h1>
-                <p>This is a template for a simple marketing or informational website. It includes a large callout called a jumbotron and three supporting pieces of content. Use it as a starting point to create something more unique.</p>
-                <p><a class="btn btn-primary btn-lg" href="#" role="button">Learn more »</a></p>
-            </div>
-        </div>
+{% block full_content %}
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-overlay"></div>
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-7 col-md-9">
+        <p class="hero-tagline">Making A Difference</p>
+        <h1>EMPOWERING CHANGE, ONE ACT OF KINDNESS AT A TIME</h1>
+        <p class="hero-sub">Join our community of changemakers and help create a better future for children and communities across India.</p>
+        <a href="{% url 'account_signup' %}" class="btn btn-secondary">DONATE NOW</a>
+      </div>
     </div>
+  </div>
+</section>
 
-    <hr>
+<!-- Your Actions Make a Difference -->
+<section class="actions-section py-5">
+  <div class="container">
+    <h2 class="section-title text-center">Your Actions Make a Difference</h2>
+    <p class="section-sub text-center">Every contribution, big or small, creates ripples of positive change in communities across India.</p>
+    <div class="row mt-4">
+      <div class="col-md-4 mb-4">
+        <div class="action-card">
+          <div class="action-card-img"><img src="{% static 'images/action-education.jpg' %}" alt="Support Education"></div>
+          <div class="action-card-body">
+            <h3>Support Education</h3>
+            <p>Help children access quality education and build a brighter future for communities in need across India.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="action-card">
+          <div class="action-card-img"><img src="{% static 'images/action-empower.jpg' %}" alt="Empower NGOs"></div>
+          <div class="action-card-body">
+            <h3>Empower NGOs</h3>
+            <p>Connect with NGOs doing impactful work and help amplify their mission across communities in India.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="action-card">
+          <div class="action-card-img"><img src="{% static 'images/action-fundraise.jpg' %}" alt="Raise Funds"></div>
+          <div class="action-card-body">
+            <h3>Raise Funds</h3>
+            <p>Participate in fundraising campaigns and contribute to causes that matter most to you and your community.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <main>
-        <div class="container">
-            <div class="row">
-                <section class="col-md-8">
-                    <article>
-                        <div class="content">
-                            <h2>Heading</h2>
-                            <p>Nunc efficitur consequat nisl, aliquam vulputate turpis suscipit at. Integer euismod volutpat leo, nec sodales dui dignissim nec. Curabitur a maximus libero, vitae eleifend ipsum. Quisque urna mauris, fermentum id lectus sit amet, accumsan blandit lectus. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Nullam ut tortor volutpat, cursus velit sed, sagittis elit. Fusce sed egestas lectus, ac fermentum nulla. Vestibulum lobortis porta odio, ut venenatis lectus bibendum at. Morbi in urna sed dui luctus placerat vitae nec tortor. Proin sit amet suscipit est. Maecenas vel libero nisl.</p>
-                        </div>
-                    </article>
-                    <div class="row">
-                        <div class="col-md-6">
-                            <h2>Heading</h2>
-                            <p>Donec id elit non mi porta gravida at eget metus. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum massa justo sit amet risus. Etiam porta sem malesuada magna mollis euismod. Donec sed odio dui.</p>
-                            <p><a class="btn btn-secondary" href="#" role="button">View details »</a></p>
-                        </div>
-                        <div class="col-md-6">
-                            <h2>Heading</h2>
-                            <p>Donec id elit non mi porta gravida at eget metus. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum massa justo sit amet risus. Etiam porta sem malesuada magna mollis euismod. Donec sed odio dui.</p>
-                            <p><a class="btn btn-secondary" href="#" role="button">View details »</a></p>
-                        </div>
-                    </div>
-                </section>
-                <aside class="sidebar col-md-4">
-                    <div class="widget">
-                        <h2>Heading</h2>
-                        <p>Donec id elit non mi porta gravida at eget metus. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum massa justo sit amet risus. Etiam porta sem malesuada magna mollis euismod. Donec sed odio dui.</p>
-                        <p><a class="btn btn-secondary" href="#" role="button">View details »</a></p>
-                    </div>
-                </aside>
+<!-- Campaigns -->
+<section class="campaigns-section py-5">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2 class="section-title mb-0">Campaigns</h2>
+      <a href="#" class="btn btn-outline">See All</a>
+    </div>
+    <div class="row">
+      <div class="col-md-4 mb-4">
+        <div class="campaign-card">
+          <div class="campaign-card-img">
+            <img src="{% static 'images/campaign-education.jpg' %}" alt="Education Campaign">
+            <span class="campaign-badge">Education</span>
+          </div>
+          <div class="campaign-card-body">
+            <h4>Education for All Campaign</h4>
+            <p>Support underprivileged children with books, uniforms and school supplies.</p>
+            <div class="campaign-progress">
+              <div class="progress"><div class="progress-bar" role="progressbar" style="width:65%" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div></div>
+              <div class="d-flex justify-content-between mt-1"><span class="raised">Raised: ₹65,000</span><span class="goal">Goal: ₹1,00,000</span></div>
             </div>
-        </div><!--container-->
-    </main><!--main-->
+            <a href="{% url 'account_signup' %}" class="btn btn-secondary mt-3">Donate</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="campaign-card">
+          <div class="campaign-card-img">
+            <img src="{% static 'images/campaign-health.jpg' %}" alt="Health Campaign">
+            <span class="campaign-badge">Health</span>
+          </div>
+          <div class="campaign-card-body">
+            <h4>Health &amp; Nutrition Drive</h4>
+            <p>Provide nutritious meals and basic healthcare to children in rural areas.</p>
+            <div class="campaign-progress">
+              <div class="progress"><div class="progress-bar" role="progressbar" style="width:40%" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"></div></div>
+              <div class="d-flex justify-content-between mt-1"><span class="raised">Raised: ₹40,000</span><span class="goal">Goal: ₹1,00,000</span></div>
+            </div>
+            <a href="{% url 'account_signup' %}" class="btn btn-secondary mt-3">Donate</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="campaign-card">
+          <div class="campaign-card-img">
+            <img src="{% static 'images/campaign-skills.jpg' %}" alt="Skills Campaign">
+            <span class="campaign-badge">Community</span>
+          </div>
+          <div class="campaign-card-body">
+            <h4>Community Skill Building</h4>
+            <p>Empower youth with vocational skills and entrepreneurship training programs.</p>
+            <div class="campaign-progress">
+              <div class="progress"><div class="progress-bar" role="progressbar" style="width:80%" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div></div>
+              <div class="d-flex justify-content-between mt-1"><span class="raised">Raised: ₹80,000</span><span class="goal">Goal: ₹1,00,000</span></div>
+            </div>
+            <a href="{% url 'account_signup' %}" class="btn btn-secondary mt-3">Donate</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <hr>
-{% endblock content %}
+<!-- Get Involved CTA -->
+<section class="get-involved-section py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-md-7 mb-4 mb-md-0">
+        <h2>Get involved in social change in India</h2>
+        <p>Join thousands of volunteers, donors and NGOs working together to create meaningful and lasting change across communities throughout India.</p>
+        <a href="{% url 'about' %}" class="btn">Learn More</a>
+      </div>
+      <div class="col-md-5">
+        <img src="{% static 'images/get-involved.jpg' %}" alt="Get Involved" class="img-fluid get-involved-img">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Our Partner NGOs -->
+<section class="partner-ngos-section py-5">
+  <div class="container">
+    <h2 class="section-title text-center">Our Partner NGOs</h2>
+    <div class="row justify-content-center mt-4">
+      <div class="col-6 col-md-3 col-lg-2 mb-3"><div class="ngo-logo-card"><img src="{% static 'images/logo.png' %}" alt="Partner NGO"></div></div>
+      <div class="col-6 col-md-3 col-lg-2 mb-3"><div class="ngo-logo-card"><img src="{% static 'images/logo.png' %}" alt="Partner NGO"></div></div>
+      <div class="col-6 col-md-3 col-lg-2 mb-3"><div class="ngo-logo-card"><img src="{% static 'images/logo.png' %}" alt="Partner NGO"></div></div>
+      <div class="col-6 col-md-3 col-lg-2 mb-3"><div class="ngo-logo-card"><img src="{% static 'images/logo.png' %}" alt="Partner NGO"></div></div>
+      <div class="col-6 col-md-3 col-lg-2 mb-3"><div class="ngo-logo-card"><img src="{% static 'images/logo.png' %}" alt="Partner NGO"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Explore by Popular Causes -->
+<section class="causes-section py-5">
+  <div class="container">
+    <h2 class="section-title text-center">Explore by Popular Causes</h2>
+    <div class="row mt-4">
+      <div class="col-6 col-md-3 mb-4">
+        <div class="cause-stat text-center">
+          <div class="cause-icon cause-icon-ngo"></div>
+          <h3>201</h3>
+          <p>NGOs</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 mb-4">
+        <div class="cause-stat text-center">
+          <div class="cause-icon cause-icon-school"></div>
+          <h3>301</h3>
+          <p>Schools</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 mb-4">
+        <div class="cause-stat text-center">
+          <div class="cause-icon cause-icon-teacher"></div>
+          <h3>201</h3>
+          <p>Teachers</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 mb-4">
+        <div class="cause-stat text-center">
+          <div class="cause-icon cause-icon-student"></div>
+          <h3>1000+</h3>
+          <p>Students</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section py-5">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4 mb-4">
+        <h2>Frequently Asked Questions</h2>
+        <p>Find answers to common questions about our platform, donations and NGO partnerships.</p>
+      </div>
+      <div class="col-md-8">
+        <div class="accordion" id="faqAccordion">
+          <div class="card border-0 mb-2">
+            <div class="card-header bg-white" id="faqH1">
+              <h5 class="mb-0"><button class="btn btn-link text-dark p-0" data-toggle="collapse" data-target="#faqC1" aria-expanded="true" aria-controls="faqC1">How can I donate to a campaign?</button></h5>
+            </div>
+            <div id="faqC1" class="collapse show" aria-labelledby="faqH1" data-parent="#faqAccordion">
+              <div class="card-body pt-0">Browse our active campaigns and click the "Donate" button on any campaign you wish to support. Payments are processed securely online.</div>
+            </div>
+          </div>
+          <div class="card border-0 mb-2">
+            <div class="card-header bg-white" id="faqH2">
+              <h5 class="mb-0"><button class="btn btn-link text-dark p-0 collapsed" data-toggle="collapse" data-target="#faqC2" aria-expanded="false" aria-controls="faqC2">How do I register my NGO?</button></h5>
+            </div>
+            <div id="faqC2" class="collapse" aria-labelledby="faqH2" data-parent="#faqAccordion">
+              <div class="card-body pt-0">Click "Create an NGO" in the navigation menu and fill out the registration form with your organisation's details and documentation.</div>
+            </div>
+          </div>
+          <div class="card border-0 mb-2">
+            <div class="card-header bg-white" id="faqH3">
+              <h5 class="mb-0"><button class="btn btn-link text-dark p-0 collapsed" data-toggle="collapse" data-target="#faqC3" aria-expanded="false" aria-controls="faqC3">What are Group Tests?</button></h5>
+            </div>
+            <div id="faqC3" class="collapse" aria-labelledby="faqH3" data-parent="#faqAccordion">
+              <div class="card-body pt-0">Group Tests are scheduled assessments for students. Schools and NGOs can organise both online and offline tests through our platform.</div>
+            </div>
+          </div>
+          <div class="card border-0 mb-2">
+            <div class="card-header bg-white" id="faqH4">
+              <h5 class="mb-0"><button class="btn btn-link text-dark p-0 collapsed" data-toggle="collapse" data-target="#faqC4" aria-expanded="false" aria-controls="faqC4">Is my donation tax deductible?</button></h5>
+            </div>
+            <div id="faqC4" class="collapse" aria-labelledby="faqH4" data-parent="#faqAccordion">
+              <div class="card-body pt-0">Donations to registered NGOs on our platform may be eligible for tax deductions under Section 80G. Please check with the specific NGO for details.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Latest Insights -->
+<section class="insights-section py-5">
+  <div class="container">
+    <h2 class="section-title text-center">Latest Insights</h2>
+    <div class="row mt-4">
+      <div class="col-md-4 mb-4">
+        <div class="insight-card">
+          <div class="insight-card-img"><img src="{% static 'images/insight1.jpg' %}" alt="Insight"><span class="insight-tag">Education</span></div>
+          <div class="insight-card-body">
+            <p class="insight-date">March 15, 2026</p>
+            <h4>How Education NGOs are Transforming Rural India</h4>
+            <p>Discover how grassroots education initiatives are making a measurable impact in underserved communities.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="insight-card">
+          <div class="insight-card-img"><img src="{% static 'images/insight2.jpg' %}" alt="Insight"><span class="insight-tag">Community</span></div>
+          <div class="insight-card-body">
+            <p class="insight-date">March 10, 2026</p>
+            <h4>The Power of Community-Led Fundraising</h4>
+            <p>Learn how community fundraising campaigns are building stronger support networks for NGOs.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="insight-card">
+          <div class="insight-card-img"><img src="{% static 'images/insight3.jpg' %}" alt="Insight"><span class="insight-tag">Schools</span></div>
+          <div class="insight-card-body">
+            <p class="insight-date">March 5, 2026</p>
+            <h4>Group Testing: A New Approach to Student Assessment</h4>
+            <p>How our group testing platform is helping educators assess learning outcomes at scale.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stay Connected -->
+<section class="stay-connected-section py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-md-7">
+        <h2>Stay Connected</h2>
+        <p>Subscribe to our newsletter and stay updated on the latest campaigns, NGO stories and impact reports from across India.</p>
+        <form class="subscribe-form mt-4">
+          <div class="input-group">
+            <input type="email" class="form-control" placeholder="Enter your email address">
+            <div class="input-group-append"><button class="btn btn-secondary" type="submit">Subscribe</button></div>
+          </div>
+        </form>
+      </div>
+      <div class="col-md-5 text-right d-none d-md-block">
+        <img src="{% static 'images/plant.png' %}" alt="" class="plant-img img-fluid">
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock full_content %}
