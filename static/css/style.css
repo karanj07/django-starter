@@ -168,7 +168,7 @@ footer .footer-bottom{border-top: 1px solid rgba(255,255,255,0.1); padding-top: 
 /* ===================== Homepage ===================== */
 
 /* Hero */
-.home .hero{position: relative; min-height: 580px; display: flex; align-items: center; background: linear-gradient(135deg, #1a2942 0%, #2d4a7a 100%); background-image: url('../images/hero-bg.jpg'); background-size: cover; background-position: center top; padding: 80px 0;}
+.home .hero{position: relative; min-height: 580px; display: flex; align-items: center; background: linear-gradient(135deg, #1a2942 0%, #2d4a7a 100%); background-image: url('https://picsum.photos/seed/hero/1600/900'); background-size: cover; background-position: center top; padding: 80px 0;}
 .home .hero-overlay{position: absolute; inset: 0; background: rgba(10,20,40,0.65);}
 .home .hero .container{position: relative; z-index: 1;}
 .home .hero-tagline{color: var(--secondary-color); font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 16px;}
@@ -243,7 +243,7 @@ footer .footer-bottom{border-top: 1px solid rgba(255,255,255,0.1); padding-top: 
 
 /* FAQ */
 .home .faq-section{background: #fff;}
-.home .faq-left-img{background: url('../images/faq-bg.jpg') center center / cover no-repeat; background-color: #c8dce8; min-height: 520px;}
+.home .faq-left-img{background: url('https://picsum.photos/seed/faqbg/800/1000') center center / cover no-repeat; background-color: #c8dce8; min-height: 520px;}
 .home .faq-right-content{background: var(--lightblue-color); display: block; padding: 80px 60px 80px 50px;}
 .home .faq-inner{width: 100%;}
 .home .faq-section h2{margin-bottom: 24px; max-width: 300px}
