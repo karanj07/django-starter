@@ -124,8 +124,108 @@ header ul li:hover ul{display: block;}
 #nav-toggl:not(.collapsed) span:nth-child(2){-webkit-transform:rotate(45deg);-moz-transform:rotate(45deg);-o-transform:rotate(45deg);transform:rotate(45deg)}
 #nav-toggl:not(.collapsed) span:nth-child(3){-webkit-transform:rotate(-45deg);-moz-transform:rotate(-45deg);-o-transform:rotate(-45deg);transform:rotate(-45deg)}
 
-footer{padding: 40px 0;}
+footer{background: #1a2942; color: rgba(255,255,255,0.75); padding: 60px 0 20px;}
+footer .footer-logo{filter: brightness(10);}
+footer p{font-size: 0.9rem; line-height: 1.6em;}
+footer h5{color: #fff; font-weight: 600; margin-bottom: 16px;}
+footer .footer-links li{margin-bottom: 8px;}
+footer .footer-links a{color: rgba(255,255,255,0.65); text-decoration: none; font-size: 0.9rem; transition: color 0.2s;}
+footer .footer-links a:hover{color: var(--secondary-color);}
+footer .footer-bottom{border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; margin-top: 20px;}
 
 @media screen and (max-width: 767px){
-
+  .home .hero h1{font-size: 1.8rem;}
+  .home .hero{min-height: 420px; padding: 60px 0;}
+  .home .get-involved-section .row{flex-direction: column;}
 }
+
+/* ===================== Homepage ===================== */
+
+/* Hero */
+.home .hero{position: relative; min-height: 580px; display: flex; align-items: center; background: linear-gradient(135deg, #1a2942 0%, #2d4a7a 100%); background-image: url('../images/hero-bg.jpg'); background-size: cover; background-position: center top; padding: 80px 0;}
+.home .hero-overlay{position: absolute; inset: 0; background: rgba(10,20,40,0.65);}
+.home .hero .container{position: relative; z-index: 1;}
+.home .hero-tagline{color: var(--secondary-color); font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 16px;}
+.home .hero h1{color: #fff; font-size: 2.6rem; line-height: 1.2em; margin-bottom: 20px; text-transform: uppercase;}
+.home .hero .hero-sub{color: rgba(255,255,255,0.85); font-size: 1rem; margin-bottom: 32px; max-width: 480px; line-height: 1.7em;}
+
+/* Section common */
+.home .section-title{font-size: 1.7rem; font-weight: 700; margin-bottom: 8px;}
+.home .section-sub{color: #777; margin-bottom: 10px; font-size: 0.95rem;}
+
+/* Actions */
+.home .actions-section{background: #fff;}
+.home .action-card{border-radius: 10px; overflow: hidden; box-shadow: 0 2px 16px rgba(0,0,0,0.08); height: 100%; transition: transform 0.2s, box-shadow 0.2s;}
+.home .action-card:hover{transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.12);}
+.home .action-card-img{height: 200px; overflow: hidden; background: #e0dbd4;}
+.home .action-card-img img{width: 100%; height: 100%; object-fit: cover;}
+.home .action-card-body{padding: 22px;}
+.home .action-card-body h3{margin-bottom: 10px; font-size: 1.15rem;}
+.home .action-card-body p{font-size: 0.92rem; color: #666; margin-bottom: 0;}
+
+/* Campaigns */
+.home .campaigns-section{background: #f7f4ef;}
+.home .campaign-card{background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 16px rgba(0,0,0,0.08); height: 100%; display: flex; flex-direction: column; transition: transform 0.2s, box-shadow 0.2s;}
+.home .campaign-card:hover{transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.12);}
+.home .campaign-card-img{position: relative; height: 200px; overflow: hidden; background: #e0dbd4; flex-shrink: 0;}
+.home .campaign-card-img img{width: 100%; height: 100%; object-fit: cover;}
+.home .campaign-badge{position: absolute; top: 12px; left: 12px; background: var(--secondary-color); color: #fff; font-size: 0.7rem; font-weight: 700; padding: 4px 12px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.5px;}
+.home .campaign-card-body{padding: 20px; display: flex; flex-direction: column; flex: 1;}
+.home .campaign-card-body h4{margin-bottom: 8px; font-size: 1.05rem;}
+.home .campaign-card-body p{font-size: 0.88rem; color: #666; margin-bottom: 12px; flex: 1;}
+.home .campaign-progress .progress{height: 6px; border-radius: 3px; background: #e8e4de;}
+.home .campaign-progress .progress-bar{background: var(--secondary-color);}
+.home .campaign-progress .raised,.home .campaign-progress .goal{font-size: 0.8rem; color: #888;}
+.home .campaign-progress .raised{font-weight: 700; color: var(--secondary-color);}
+
+/* Get Involved */
+.home .get-involved-section{background: #1a2942; color: #fff;}
+.home .get-involved-section h2{color: #fff; margin-bottom: 16px;}
+.home .get-involved-section p{color: rgba(255,255,255,0.8); margin-bottom: 28px; line-height: 1.7em;}
+.home .get-involved-section .btn{background: var(--secondary-color); color: #fff!important;}
+.home .get-involved-section .btn:hover{background: #d4582e;}
+.home .get-involved-img{border-radius: 10px; width: 100%; max-height: 340px; object-fit: cover;}
+
+/* Partner NGOs */
+.home .partner-ngos-section{background: #fff;}
+.home .ngo-logo-card{padding: 18px; border: 1px solid #eee; border-radius: 8px; text-align: center; display: flex; align-items: center; justify-content: center; height: 80px; transition: border-color 0.2s, box-shadow 0.2s;}
+.home .ngo-logo-card:hover{border-color: var(--secondary-color); box-shadow: 0 2px 12px rgba(239,102,55,0.15);}
+.home .ngo-logo-card img{max-height: 40px; filter: grayscale(1); opacity: 0.55; transition: all 0.2s;}
+.home .ngo-logo-card:hover img{filter: grayscale(0); opacity: 1;}
+
+/* Popular Causes */
+.home .causes-section{background: #f7f4ef;}
+.home .cause-stat{padding: 30px 20px;}
+.home .cause-icon{width: 64px; height: 64px; border-radius: 50%; background: var(--secondary-color); margin: 0 auto 18px; opacity: 0.18;}
+.home .cause-stat h3{font-size: 2.2rem; font-weight: 700; color: var(--secondary-color); margin-bottom: 6px;}
+.home .cause-stat p{color: #666; font-size: 0.95rem; margin-bottom: 0;}
+
+/* FAQ */
+.home .faq-section{background: #fff;}
+.home .faq-section h2{margin-bottom: 14px;}
+.home .faq-section > .container > .row > .col-md-4 > p{color: #777; font-size: 0.92rem; line-height: 1.7em;}
+.home .faq-section .card-header{padding: 14px 0; border-bottom: 1px solid #eee; background: #fff!important;}
+.home .faq-section .card-body{color: #666; font-size: 0.92rem; line-height: 1.7em; padding: 12px 0 6px;}
+.home .faq-section .btn-link{font-size: 0.98rem; font-weight: 600; text-decoration: none; white-space: normal; text-align: left; color: #1a2942!important; padding: 0; background: none!important; box-shadow: none!important;}
+.home .faq-section .btn-link:hover,.home .faq-section .btn-link:focus{color: var(--secondary-color)!important; text-decoration: none; box-shadow: none!important;}
+
+/* Insights */
+.home .insights-section{background: #f7f4ef;}
+.home .insight-card{background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 16px rgba(0,0,0,0.08); height: 100%; transition: transform 0.2s, box-shadow 0.2s;}
+.home .insight-card:hover{transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.12);}
+.home .insight-card-img{position: relative; height: 200px; overflow: hidden; background: #e0dbd4;}
+.home .insight-card-img img{width: 100%; height: 100%; object-fit: cover;}
+.home .insight-tag{position: absolute; top: 12px; left: 12px; background: #1a2942; color: #fff; font-size: 0.7rem; font-weight: 700; padding: 4px 12px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.5px;}
+.home .insight-card-body{padding: 20px;}
+.home .insight-date{font-size: 0.78rem; color: #aaa; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px;}
+.home .insight-card-body h4{margin-bottom: 8px; font-size: 1rem; line-height: 1.4em;}
+.home .insight-card-body p{font-size: 0.88rem; color: #666; margin-bottom: 0;}
+
+/* Stay Connected */
+.home .stay-connected-section{background: #fff;}
+.home .stay-connected-section h2{margin-bottom: 12px;}
+.home .stay-connected-section p{color: #666; line-height: 1.7em; max-width: 480px;}
+.home .subscribe-form .form-control{height: 50px; border-radius: 30px 0 0 30px!important; border: 2px solid #eee; border-right: 0; padding-left: 22px; font-size: 0.92rem;}
+.home .subscribe-form .form-control:focus{box-shadow: none; border-color: var(--secondary-color);}
+.home .subscribe-form .btn{height: 50px; border-radius: 0 30px 30px 0!important; padding: 0 28px; font-size: 0.92rem;}
+.home .plant-img{max-height: 280px; object-fit: contain;}
