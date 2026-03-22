@@ -27,33 +27,107 @@
   <div class="container">
     <h2 class="section-title text-center">Your Actions Make a Difference</h2>
     <p class="section-sub text-center">Every contribution, big or small, creates ripples of positive change in communities across India.</p>
-    <div class="row mt-4">
-      <div class="col-md-4 mb-4">
-        <div class="action-card">
-          <div class="action-card-img"><img src="{% static 'images/action-education.jpg' %}" alt="Support Education"></div>
-          <div class="action-card-body">
-            <h3>Support Education</h3>
-            <p>Help children access quality education and build a brighter future for communities in need across India.</p>
+
+    <div class="actions-tabs-wrapper mt-4">
+      <!-- Tab Nav -->
+      <ul class="nav actions-tabs" id="actionsTabs" role="tablist">
+        <li class="nav-item">
+          <a class="nav-link active" id="tab-pledge" data-toggle="tab" href="#pane-pledge" role="tab" aria-controls="pane-pledge" aria-selected="true">
+            <svg class="actions-tab-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M11 1a2 2 0 0 0-2 2v4a2 2 0 0 1 2 2v1h-1.5A2.5 2.5 0 0 0 7 12.5V14a2 2 0 0 0 1 1.732V19a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-3.268A2 2 0 0 0 17 14v-1.5A2.5 2.5 0 0 0 14.5 10H13V9a2 2 0 0 1 2-2V3a2 2 0 0 0-2-2h-2z"/></svg>
+            Pledge
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" id="tab-support" data-toggle="tab" href="#pane-support" role="tab" aria-controls="pane-support" aria-selected="false">
+            <svg class="actions-tab-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M4.318 6.318a4.5 4.5 0 0 1 6.364 0L12 7.636l1.318-1.318a4.5 4.5 0 1 1 6.364 6.364L12 20.364l-7.682-7.682a4.5 4.5 0 0 1 0-6.364z"/></svg>
+            Support
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" id="tab-donate" data-toggle="tab" href="#pane-donate" role="tab" aria-controls="pane-donate" aria-selected="false">
+            <svg class="actions-tab-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M20 7h-4.586l1.293-1.293a1 1 0 0 0-1.414-1.414L12 7.586 8.707 4.293a1 1 0 0 0-1.414 1.414L8.586 7H4a2 2 0 0 0-2 2v2a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1V9a2 2 0 0 0-2-2zM3 13v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6H3z"/></svg>
+            Donate
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" id="tab-inspire" data-toggle="tab" href="#pane-inspire" role="tab" aria-controls="pane-inspire" aria-selected="false">
+            <svg class="actions-tab-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 2a7 7 0 0 1 5.468 11.37c-.608.72-1.022 1.476-1.227 2.218L16 16H8l-.241-.412c-.205-.742-.62-1.498-1.228-2.217A7 7 0 0 1 12 2zm2 16H10v1a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-1z"/></svg>
+            Inspire
+          </a>
+        </li>
+      </ul>
+
+      <!-- Tab Content -->
+      <div class="tab-content actions-tab-content" id="actionsTabContent">
+
+        <!-- Pledge -->
+        <div class="tab-pane fade show active" id="pane-pledge" role="tabpanel" aria-labelledby="tab-pledge">
+          <div class="row no-gutters">
+            <div class="col-md-6 actions-tab-left">
+              <div class="actions-tab-left-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M11 1a2 2 0 0 0-2 2v4a2 2 0 0 1 2 2v1h-1.5A2.5 2.5 0 0 0 7 12.5V14a2 2 0 0 0 1 1.732V19a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-3.268A2 2 0 0 0 17 14v-1.5A2.5 2.5 0 0 0 14.5 10H13V9a2 2 0 0 1 2-2V3a2 2 0 0 0-2-2h-2z"/></svg>
+              </div>
+              <h3>Make a <span class="actions-highlight">Commitment to Support</span> a Cause You Care About</h3>
+              <p>Take the first step by making a personal pledge to champion a cause that matters to you. Your commitment signals to communities that they are not alone — and inspires others to stand up alongside you.</p>
+              <a href="{% url 'account_signup' %}" class="btn btn-secondary">Take a Pledge</a>
+            </div>
+            <div class="col-md-6 actions-tab-right">
+              <img src="{% static 'images/action-pledge.jpg' %}" alt="Take a Pledge">
+            </div>
           </div>
         </div>
-      </div>
-      <div class="col-md-4 mb-4">
-        <div class="action-card">
-          <div class="action-card-img"><img src="{% static 'images/action-empower.jpg' %}" alt="Empower NGOs"></div>
-          <div class="action-card-body">
-            <h3>Empower NGOs</h3>
-            <p>Connect with NGOs doing impactful work and help amplify their mission across communities in India.</p>
+
+        <!-- Support -->
+        <div class="tab-pane fade" id="pane-support" role="tabpanel" aria-labelledby="tab-support">
+          <div class="row no-gutters">
+            <div class="col-md-6 actions-tab-left">
+              <div class="actions-tab-left-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M4.318 6.318a4.5 4.5 0 0 1 6.364 0L12 7.636l1.318-1.318a4.5 4.5 0 1 1 6.364 6.364L12 20.364l-7.682-7.682a4.5 4.5 0 0 1 0-6.364z"/></svg>
+              </div>
+              <h3>Make a <span class="actions-highlight">Commitment to Support</span> a Cause You Care About</h3>
+              <p>Lend your time, skills and resources to organisations working tirelessly to uplift communities. Your support — however big or small — powers the missions of NGOs and schools making a real difference on the ground.</p>
+              <a href="{% url 'account_signup' %}" class="btn btn-secondary">Take a Pledge</a>
+            </div>
+            <div class="col-md-6 actions-tab-right">
+              <img src="{% static 'images/action-support.jpg' %}" alt="Support a Cause">
+            </div>
           </div>
         </div>
-      </div>
-      <div class="col-md-4 mb-4">
-        <div class="action-card">
-          <div class="action-card-img"><img src="{% static 'images/action-fundraise.jpg' %}" alt="Raise Funds"></div>
-          <div class="action-card-body">
-            <h3>Raise Funds</h3>
-            <p>Participate in fundraising campaigns and contribute to causes that matter most to you and your community.</p>
+
+        <!-- Donate -->
+        <div class="tab-pane fade" id="pane-donate" role="tabpanel" aria-labelledby="tab-donate">
+          <div class="row no-gutters">
+            <div class="col-md-6 actions-tab-left">
+              <div class="actions-tab-left-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M20 7h-4.586l1.293-1.293a1 1 0 0 0-1.414-1.414L12 7.586 8.707 4.293a1 1 0 0 0-1.414 1.414L8.586 7H4a2 2 0 0 0-2 2v2a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1V9a2 2 0 0 0-2-2zM3 13v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6H3z"/></svg>
+              </div>
+              <h3>Make a <span class="actions-highlight">Commitment to Support</span> a Cause You Care About</h3>
+              <p>Every rupee donated creates real, measurable impact. Fund education, healthcare and livelihoods for thousands of people in need. Transparent campaigns let you see exactly where your money goes and the lives it transforms.</p>
+              <a href="{% url 'account_signup' %}" class="btn btn-secondary">Take a Pledge</a>
+            </div>
+            <div class="col-md-6 actions-tab-right">
+              <img src="{% static 'images/action-donate.jpg' %}" alt="Donate to a Cause">
+            </div>
           </div>
         </div>
+
+        <!-- Inspire -->
+        <div class="tab-pane fade" id="pane-inspire" role="tabpanel" aria-labelledby="tab-inspire">
+          <div class="row no-gutters">
+            <div class="col-md-6 actions-tab-left">
+              <div class="actions-tab-left-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 2a7 7 0 0 1 5.468 11.37c-.608.72-1.022 1.476-1.227 2.218L16 16H8l-.241-.412c-.205-.742-.62-1.498-1.228-2.217A7 7 0 0 1 12 2zm2 16H10v1a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-1z"/></svg>
+              </div>
+              <h3>Make a <span class="actions-highlight">Commitment to Support</span> a Cause You Care About</h3>
+              <p>Share stories of change and inspire others to join the movement. Your voice has the power to motivate an entire community to act. Become an ambassador for the causes you believe in and ignite a chain reaction of kindness.</p>
+              <a href="{% url 'account_signup' %}" class="btn btn-secondary">Take a Pledge</a>
+            </div>
+            <div class="col-md-6 actions-tab-right">
+              <img src="{% static 'images/action-inspire.jpg' %}" alt="Inspire Others">
+            </div>
+          </div>
+        </div>
+
       </div>
     </div>
   </div>
@@ -128,8 +202,8 @@
     <div class="row align-items-center">
       <div class="col-md-7 mb-4 mb-md-0">
         <h2>Get involved in social change in India</h2>
-        <p>Join thousands of volunteers, donors and NGOs working together to create meaningful and lasting change across communities throughout India.</p>
-        <a href="{% url 'about' %}" class="btn">Learn More</a>
+        <p>Discover and Donate to Fundraisers or Start Your Own</p>
+        <a href="{% url 'account_signup' %}" class="btn">Start a Fundraiser</a>
       </div>
       <div class="col-md-5">
         <img src="{% static 'images/get-involved.jpg' %}" alt="Get Involved" class="img-fluid get-involved-img">
@@ -190,45 +264,51 @@
 </section>
 
 <!-- FAQ -->
-<section class="faq-section py-5">
-  <div class="container">
-    <div class="row">
-      <div class="col-md-4 mb-4">
+<section class="faq-section">
+  <div class="row no-gutters">
+    <div class="col-md-6 faq-left-img"></div>
+    <div class="col-md-6 faq-right-content">
+      <div class="faq-inner">
         <h2>Frequently Asked Questions</h2>
-        <p>Find answers to common questions about our platform, donations and NGO partnerships.</p>
-      </div>
-      <div class="col-md-8">
         <div class="accordion" id="faqAccordion">
           <div class="card border-0 mb-2">
-            <div class="card-header bg-white" id="faqH1">
-              <h5 class="mb-0"><button class="btn btn-link text-dark p-0" data-toggle="collapse" data-target="#faqC1" aria-expanded="true" aria-controls="faqC1">How can I donate to a campaign?</button></h5>
+            <div class="card-header" id="faqH1">
+              <h5 class="mb-0"><button class="btn btn-link p-0" data-toggle="collapse" data-target="#faqC1" aria-expanded="true" aria-controls="faqC1">What is VidyaKutumb?</button></h5>
             </div>
             <div id="faqC1" class="collapse show" aria-labelledby="faqH1" data-parent="#faqAccordion">
-              <div class="card-body pt-0">Browse our active campaigns and click the "Donate" button on any campaign you wish to support. Payments are processed securely online.</div>
+              <div class="card-body">VidyaKutumb is a platform connecting NGOs, schools, donors and volunteers to empower communities through education, fundraising and collective social action across India.</div>
             </div>
           </div>
           <div class="card border-0 mb-2">
-            <div class="card-header bg-white" id="faqH2">
-              <h5 class="mb-0"><button class="btn btn-link text-dark p-0 collapsed" data-toggle="collapse" data-target="#faqC2" aria-expanded="false" aria-controls="faqC2">How do I register my NGO?</button></h5>
+            <div class="card-header" id="faqH2">
+              <h5 class="mb-0"><button class="btn btn-link p-0 collapsed" data-toggle="collapse" data-target="#faqC2" aria-expanded="false" aria-controls="faqC2">How can I donate to a campaign?</button></h5>
             </div>
             <div id="faqC2" class="collapse" aria-labelledby="faqH2" data-parent="#faqAccordion">
-              <div class="card-body pt-0">Click "Create an NGO" in the navigation menu and fill out the registration form with your organisation's details and documentation.</div>
+              <div class="card-body">Browse our active campaigns and click the "Donate" button on any campaign you wish to support. Payments are processed securely online via our trusted payment partners.</div>
             </div>
           </div>
           <div class="card border-0 mb-2">
-            <div class="card-header bg-white" id="faqH3">
-              <h5 class="mb-0"><button class="btn btn-link text-dark p-0 collapsed" data-toggle="collapse" data-target="#faqC3" aria-expanded="false" aria-controls="faqC3">What are Group Tests?</button></h5>
+            <div class="card-header" id="faqH3">
+              <h5 class="mb-0"><button class="btn btn-link p-0 collapsed" data-toggle="collapse" data-target="#faqC3" aria-expanded="false" aria-controls="faqC3">Are donations tax deductible?</button></h5>
             </div>
             <div id="faqC3" class="collapse" aria-labelledby="faqH3" data-parent="#faqAccordion">
-              <div class="card-body pt-0">Group Tests are scheduled assessments for students. Schools and NGOs can organise both online and offline tests through our platform.</div>
+              <div class="card-body">Donations to registered NGOs on our platform may be eligible for tax deductions under Section 80G of the Income Tax Act. Please check with the specific NGO for their certification details.</div>
             </div>
           </div>
           <div class="card border-0 mb-2">
-            <div class="card-header bg-white" id="faqH4">
-              <h5 class="mb-0"><button class="btn btn-link text-dark p-0 collapsed" data-toggle="collapse" data-target="#faqC4" aria-expanded="false" aria-controls="faqC4">Is my donation tax deductible?</button></h5>
+            <div class="card-header" id="faqH4">
+              <h5 class="mb-0"><button class="btn btn-link p-0 collapsed" data-toggle="collapse" data-target="#faqC4" aria-expanded="false" aria-controls="faqC4">How are NGOs verified on the platform?</button></h5>
             </div>
             <div id="faqC4" class="collapse" aria-labelledby="faqH4" data-parent="#faqAccordion">
-              <div class="card-body pt-0">Donations to registered NGOs on our platform may be eligible for tax deductions under Section 80G. Please check with the specific NGO for details.</div>
+              <div class="card-body">Every NGO goes through a structured verification process including review of registration documents, legal compliance checks and a background review before being approved to list on VidyaKutumb.</div>
+            </div>
+          </div>
+          <div class="card border-0 mb-2">
+            <div class="card-header" id="faqH5">
+              <h5 class="mb-0"><button class="btn btn-link p-0 collapsed" data-toggle="collapse" data-target="#faqC5" aria-expanded="false" aria-controls="faqC5">How do I start my own fundraiser?</button></h5>
+            </div>
+            <div id="faqC5" class="collapse" aria-labelledby="faqH5" data-parent="#faqAccordion">
+              <div class="card-body">Sign up or log in, navigate to the fundraising section and follow the guided steps to create your campaign. Set your goal, add your story, and start sharing with your network.</div>
             </div>
           </div>
         </div>
@@ -241,12 +321,16 @@
 <section class="insights-section py-5">
   <div class="container">
     <h2 class="section-title text-center">Latest Insights</h2>
+    <p class="section-sub text-center">Stories of Impact, Community, and Change from Across India</p>
     <div class="row mt-4">
       <div class="col-md-4 mb-4">
         <div class="insight-card">
-          <div class="insight-card-img"><img src="{% static 'images/insight1.jpg' %}" alt="Insight"><span class="insight-tag">Education</span></div>
+          <div class="insight-card-img"><img src="{% static 'images/insight1.jpg' %}" alt="Insight"></div>
           <div class="insight-card-body">
-            <p class="insight-date">March 15, 2026</p>
+            <div class="insight-meta">
+              <p class="insight-date"><svg viewBox="0 0 16 16" fill="currentColor" width="13" height="13" class="insight-cal-icon"><path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5zM1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4H1z"/></svg> Mar 15, 2026</p>
+              <span class="insight-tag">Education</span>
+            </div>
             <h4>How Education NGOs are Transforming Rural India</h4>
             <p>Discover how grassroots education initiatives are making a measurable impact in underserved communities.</p>
           </div>
@@ -254,9 +338,12 @@
       </div>
       <div class="col-md-4 mb-4">
         <div class="insight-card">
-          <div class="insight-card-img"><img src="{% static 'images/insight2.jpg' %}" alt="Insight"><span class="insight-tag">Community</span></div>
+          <div class="insight-card-img"><img src="{% static 'images/insight2.jpg' %}" alt="Insight"></div>
           <div class="insight-card-body">
-            <p class="insight-date">March 10, 2026</p>
+            <div class="insight-meta">
+              <p class="insight-date"><svg viewBox="0 0 16 16" fill="currentColor" width="13" height="13" class="insight-cal-icon"><path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5zM1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4H1z"/></svg> Mar 10, 2026</p>
+              <span class="insight-tag">Community</span>
+            </div>
             <h4>The Power of Community-Led Fundraising</h4>
             <p>Learn how community fundraising campaigns are building stronger support networks for NGOs.</p>
           </div>
@@ -264,9 +351,12 @@
       </div>
       <div class="col-md-4 mb-4">
         <div class="insight-card">
-          <div class="insight-card-img"><img src="{% static 'images/insight3.jpg' %}" alt="Insight"><span class="insight-tag">Schools</span></div>
+          <div class="insight-card-img"><img src="{% static 'images/insight3.jpg' %}" alt="Insight"></div>
           <div class="insight-card-body">
-            <p class="insight-date">March 5, 2026</p>
+            <div class="insight-meta">
+              <p class="insight-date"><svg viewBox="0 0 16 16" fill="currentColor" width="13" height="13" class="insight-cal-icon"><path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5zM1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4H1z"/></svg> Mar 5, 2026</p>
+              <span class="insight-tag">Schools</span>
+            </div>
             <h4>Group Testing: A New Approach to Student Assessment</h4>
             <p>How our group testing platform is helping educators assess learning outcomes at scale.</p>
           </div>
@@ -277,22 +367,17 @@
 </section>
 
 <!-- Stay Connected -->
-<section class="stay-connected-section py-5">
+<section class="stay-connected-section">
   <div class="container">
-    <div class="row align-items-center">
-      <div class="col-md-7">
-        <h2>Stay Connected</h2>
-        <p>Subscribe to our newsletter and stay updated on the latest campaigns, NGO stories and impact reports from across India.</p>
-        <form class="subscribe-form mt-4">
-          <div class="input-group">
-            <input type="email" class="form-control" placeholder="Enter your email address">
-            <div class="input-group-append"><button class="btn btn-secondary" type="submit">Subscribe</button></div>
-          </div>
-        </form>
-      </div>
-      <div class="col-md-5 text-right d-none d-md-block">
-        <img src="{% static 'images/plant.png' %}" alt="" class="plant-img img-fluid">
-      </div>
+    <div class="stay-connected-inner">
+      <h2>Stay Connected</h2>
+      <p>Get inspiring stories, campaign updates, and ways to make a difference delivered to your inbox.</p>
+      <form class="subscribe-form">
+        <div class="subscribe-input-wrapper">
+          <input type="email" class="form-control" placeholder="Enter your email">
+          <button type="submit" class="btn btn-secondary">Subscribe</button>
+        </div>
+      </form>
     </div>
   </div>
 </section>
